@@ -11,7 +11,7 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 *,*::before,*::after{box-sizing:inherit;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;background:var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
-body{overflow-x:hidden;background:#fdf4dc}
+html{overflow-x:clip}body{overflow-x:clip;background:#fdf4dc}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:16px 20px;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-family:"Archivo Black",Impact,sans-serif;font-size:20px;letter-spacing:.5px}
 .logo i{width:38px;height:38px;border-radius:11px;background:var(--crimson);display:grid;place-items:center}
@@ -49,23 +49,23 @@ p{max-width:34ch;line-height:1.5;margin:0 0 22px}
 body{padding-bottom:96px}
 
 .eyebrow{font:600 12px "DM Sans";letter-spacing:.18em;text-transform:uppercase;opacity:.7;margin:0 0 8px}
-.hero{position:relative;min-height:calc(100svh - 150px);padding:8px 20px 40px;max-width:1100px;margin:0 auto;overflow:hidden}
+.hero{position:relative;min-height:calc(100svh - 150px);padding:8px 0 40px;max-width:1100px;margin:0 auto;overflow:hidden}
 .hx{font-family:"Archivo Black",Impact,sans-serif;text-transform:uppercase;font-size:clamp(64px,19vw,190px);line-height:.88;margin:6px 0 14px}
 .hx span{color:var(--crimson)}
 .lead{font-size:clamp(17px,2.6vw,24px);max-width:24ch;margin:0 0 18px}
-.fl{position:absolute;width:clamp(110px,28vw,230px);will-change:transform;filter:drop-shadow(0 16px 12px rgba(120,20,30,.22))}
+.fl{position:absolute;width:clamp(110px,28vw,230px);will-change:transform}
 .fl svg,.pv svg{width:100%;height:auto;display:block}
-.cue{position:absolute;left:20px;bottom:18px;font:600 13px "DM Sans";letter-spacing:.14em;text-transform:uppercase;opacity:.65;animation:cue 1.6s ease-in-out infinite}
+.cue{position:absolute;left:0;bottom:18px;font:600 13px "DM Sans";letter-spacing:.14em;text-transform:uppercase;opacity:.65;animation:cue 1.6s ease-in-out infinite}
 @keyframes cue{50%{transform:translateY(6px)}}
-.story{position:relative;height:320vh;background:#C8102E;width:100vw;left:50%;margin-left:-50vw}.fl img,.pv img{width:100%;height:auto;display:block}
-.stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.story{position:relative;height:260vh;width:100vw;left:50%;margin-left:-50vw}.fl img,.pv img{width:100%;height:auto;display:block}
+.stage{background:#C8102E;position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
 .orb{position:absolute;width:min(92vw,620px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.14);will-change:transform;top:50%;left:50%;margin:calc(min(92vw,620px)/-2) 0 0 calc(min(92vw,620px)/-2)}
 .pv{position:absolute;width:min(56vw,300px);top:50%;left:50%;margin:calc(min(56vw,300px)/-2) 0 0 calc(min(56vw,300px)/-2);will-change:transform,opacity}
-.st{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 110px);text-align:center;will-change:transform,opacity}
+.st{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 140px);text-align:center;will-change:transform,opacity}
 .st b{display:block;font-family:"Archivo Black",Impact,sans-serif;text-transform:uppercase;font-size:clamp(30px,8vw,60px);line-height:1}
 .st span{display:block;margin-top:6px;opacity:.8}
 .tag{position:absolute;top:22px;left:20px;font:600 12px "DM Sans";letter-spacing:.18em;text-transform:uppercase;opacity:.7}
-.go{max-width:1100px;margin:0 auto;padding:60px 20px 40px;text-align:center}
+.go{max-width:1100px;margin:0 auto;padding:60px 0 40px;text-align:center}
 .go h2{font-family:"Archivo Black",Impact,sans-serif;text-transform:uppercase;font-size:clamp(36px,9vw,84px);line-height:.95;margin:0 0 20px}
 .go h2 span{color:var(--crimson)}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -118,17 +118,17 @@ body{padding-bottom:96px}
   fl.forEach(function(e,i){put(e,i)});pv.forEach(function(e,i){put(e,i)});
   var C=[[200,16,46],[43,20,24],[247,217,196]],T=['#fdf4dc','#fdf4dc','#2B1418'];
   function cl(v){return Math.max(0,Math.min(1,v))}
-  var last=-1;
+  var last=-1,sTop=0,sH=1;function meas(){var r=story.getBoundingClientRect();sTop=r.top+window.scrollY;sH=r.height;last=-1}addEventListener('resize',meas);addEventListener('load',meas);meas();
   function upd(){var y=window.scrollY;if(y===last&&upd.ok)return;last=y;upd.ok=1;
     fl.forEach(function(e){e.style.transform='translate3d(0,'+(-y*e.dataset.s).toFixed(1)+'px,0) rotate('+(y*e.dataset.r).toFixed(1)+'deg)'});
-    var r=story.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight)),f=p*3,k=Math.min(2,Math.floor(f)),bl=k<2?cl((f-k-.7)/.3):0,n=Math.min(2,k+1);
+    var p=cl((y-sTop)/(sH-innerHeight)),f=p*3,k=Math.min(2,Math.floor(f)),bl=k<2?cl((f-k-.7)/.3):0,n=Math.min(2,k+1);
     var c=C[k].map(function(v,j){return Math.round(v+(C[n][j]-v)*bl)});
-    story.style.background='rgb('+c.join(',')+')';stage.style.color=bl>.5?T[n]:T[k];
+    stage.style.background='rgb('+c.join(',')+')';stage.style.color=bl>.5?T[n]:T[k];
     orb.style.transform='scale('+(.4+.6*cl(f))+')';
     for(var i=0;i<3;i++){var t=f-i,o=cl(1.6-Math.abs(t-.5)*3.2),tr=t;if(i===2&&t>.5){o=1;tr=.5}if(i===0&&t<.5)o=1;
       pv[i].style.opacity=o;pv[i].style.transform='rotate('+((tr-.5)*50).toFixed(1)+'deg) scale('+(.85+.15*o).toFixed(3)+')';
       st[i].style.opacity=o;st[i].style.transform='translateY('+((1-o)*24).toFixed(1)+'px)'}}
-  (function loop(){upd();requestAnimationFrame(loop)})();
+  var tk=false;function req(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;upd()})}}addEventListener('scroll',req,{passive:true});upd();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
   q('.rv').forEach(function(e,i){e.style.transitionDelay=(i%3)*.08+'s';io.observe(e)});
 })();
