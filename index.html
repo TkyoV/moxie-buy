@@ -76,7 +76,7 @@ header.lt{color:#FFF3E3}
 </section>
 <nav class="gbar" aria-label="Main">
 <a href="index.html" data-page="index.html" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
-<a href="shop.html" data-page="shop.html" data-soon="1"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span>Shop</span></a>
+<a href="shop.html" data-page="shop.html"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span>Shop</span></a>
 <a href="information.html" data-page="information.html" data-soon="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.01"/></svg><span>Information</span></a>
 </nav>
 <div class="gtoast" id="gtoast"></div>
@@ -143,7 +143,7 @@ header.lt{color:#FFF3E3}
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  go.addEventListener('click',function(e){e.stopPropagation();sfxCoin();var t=document.getElementById('gtoast');t.textContent='Shop page is coming soon';t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1600)});
+  go.addEventListener('click',function(e){e.stopPropagation();sfxCoin();setTimeout(function(){location.href='shop.html'},250)});
 })();
 </script>
 <script>
