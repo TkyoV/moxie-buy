@@ -5,6 +5,18 @@
 <title>Moxie Buy</title>
 <meta name="claude:search" content="Home page for Moxie Buy, an online shop. As you scroll, a red shopping cart rolls in, a pile of gifts and gadgets drops into it, a crimson circle grows to fill the screen, and playful headlines say you can get everything here. Cream and crimson colors with a glass bottom menu.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+(function(){
+  document.documentElement.style.visibility='hidden';
+  const API='https://moxie-buy-admin.tokyovoid-host.workers.dev';
+  const token=sessionStorage.getItem('moxie_session');
+  function signOut(){sessionStorage.removeItem('moxie_session');sessionStorage.removeItem('moxie_user');location.replace('/authme.html');}
+  if(!token){signOut();return;}
+  fetch(API+'/api/auth/me',{headers:{Authorization:'Bearer '+token}})
+    .then(function(response){if(!response.ok)throw new Error('Session is not valid');document.documentElement.style.visibility='visible';})
+    .catch(signOut);
+})();
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;600&display=swap">
 <style>
 :root{--cream:#FBEEDE;--crimson:#C8102E;--ink:#2B1418;--cw:min(92vw,46vh);color-scheme:light}
