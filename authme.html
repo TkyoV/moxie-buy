@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FBEEDE">
+<title>Sign in — Moxie Buy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#FBEEDE;--crimson:#C8102E;--ink:#2B1418;--paper:#fffaf3;--muted:#806c68;--line:rgba(43,20,24,.13);--shadow:0 24px 80px rgba(72,22,31,.14)}
+:root[data-theme="dark"]{color-scheme:dark;--cream:#1b1114;--crimson:#f0445f;--ink:#fff3e3;--paper:#28191e;--muted:#c3aeb0;--line:rgba(255,243,227,.14);--shadow:0 24px 80px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{min-height:100%;background:var(--cream)}body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 8% 8%,rgba(200,16,46,.10),transparent 34%),radial-gradient(ellipse at 95% 92%,rgba(200,16,46,.08),transparent 32%),var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;display:grid;place-items:center;padding:28px 16px;transition:background .25s,color .25s}
+button,input{font:inherit}button{cursor:pointer}.shell{width:min(100%,1040px);min-height:650px;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.story{background:var(--crimson);color:#fff3e3;padding:46px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;isolation:isolate}.story:before,.story:after{content:"";position:absolute;border:1px solid rgba(255,243,227,.19);border-radius:50%;width:420px;height:420px;right:-210px;bottom:-160px;z-index:-1}.story:after{width:300px;height:300px;right:-130px;bottom:-100px}.brand{display:flex;align-items:center;gap:12px;font-family:"Archivo Black",Impact,sans-serif;letter-spacing:.4px;font-size:21px}.brandmark{width:42px;height:42px;border-radius:14px;background:#fff3e3;color:var(--crimson);display:grid;place-items:center;font-size:23px}.story-copy{max-width:390px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;opacity:.8}.story h1{font:clamp(42px,5vw,64px)/.98 "Archivo Black",Impact,sans-serif;letter-spacing:-2px;margin:16px 0}.story h1 span{color:#ffd9a8}.story p{font-size:15px;line-height:1.75;max-width:330px;color:rgba(255,243,227,.83)}.story-foot{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;opacity:.7;font-weight:700}
+.panel{padding:42px clamp(24px,5vw,58px);display:flex;flex-direction:column;justify-content:center;position:relative}.topbar{position:absolute;right:24px;top:22px}.theme{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;width:42px;height:42px;font-size:17px}.mobile-brand{display:none}.heading{margin:20px 0 25px}.heading h2{font:clamp(30px,4vw,38px)/1.08 "Archivo Black",Impact,sans-serif;margin:0 0 9px;letter-spacing:-.8px}.heading p{margin:0;color:var(--muted);font-size:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:rgba(128,108,104,.10);border-radius:12px;margin-bottom:22px}.tab{border:0;background:transparent;color:var(--muted);font-weight:800;padding:11px;border-radius:9px}.tab.active{background:var(--paper);color:var(--crimson);box-shadow:0 2px 8px rgba(43,20,24,.08)}
+.field{display:block;margin:0 0 15px}.field label{display:block;font-size:12px;font-weight:800;margin:0 0 7px}.input-wrap{position:relative}.field input{width:100%;height:49px;border:1px solid var(--line);border-radius:11px;padding:0 14px;background:transparent;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}.field input:focus{border-color:var(--crimson);box-shadow:0 0 0 3px rgba(200,16,46,.10)}.field input::placeholder{color:var(--muted);opacity:.7}.password{padding-right:55px!important}.peek{position:absolute;right:9px;top:7px;height:35px;padding:0 9px;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:800}.rowline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 18px;font-size:12px;color:var(--muted)}.remember{display:flex;align-items:center;gap:8px}.remember input{accent-color:var(--crimson)}a{color:var(--crimson);font-weight:800;text-decoration:none}.primary{width:100%;height:50px;border:0;border-radius:11px;background:var(--crimson);color:white;font-weight:800;box-shadow:0 9px 20px rgba(200,16,46,.2);transition:transform .2s,filter .2s}.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}.divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;font-weight:800;margin:19px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}.google{height:49px;width:100%;display:flex;align-items:center;justify-content:center;gap:11px;border:1px solid var(--line);border-radius:11px;background:transparent;color:var(--ink);font-weight:800}.google:hover{border-color:var(--crimson);background:rgba(200,16,46,.035)}.gmark{font:700 19px Arial;color:#4285f4}.notice{margin-top:17px;padding:11px 12px;border-radius:10px;background:rgba(200,16,46,.07);color:var(--muted);font-size:11px;line-height:1.55}.notice strong{color:var(--crimson)}.status{min-height:19px;margin:10px 0 0;font-size:12px;color:var(--crimson);font-weight:700}.legal{font-size:11px;color:var(--muted);line-height:1.6;margin:19px 0 0}.hidden{display:none!important}
+@media(max-width:760px){body{padding:12px}.shell{grid-template-columns:1fr;min-height:0;border-radius:23px}.story{display:none}.panel{padding:68px 24px 28px}.mobile-brand{display:flex;align-items:center;gap:10px;font:19px "Archivo Black",Impact,sans-serif}.mobile-brand .brandmark{background:var(--crimson);color:white}.heading{margin:30px 0 23px}.topbar{top:16px;right:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<section class="story" aria-label="Moxie Buy introduction">
+ <div class="brand"><span class="brandmark">M</span> MOXIE BUY</div>
+ <div class="story-copy"><div class="eyebrow">A little joy, delivered</div><h1>Your next<br>favourite thing<br>is <span>waiting.</span></h1><p>Sign in to keep your shopping simple. Find your picks, follow your orders, and make every visit feel easy.</p></div>
+ <div class="story-foot">Discover more. Shop happy.</div>
+</section>
+<section class="panel">
+ <div class="topbar"><button class="theme" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch theme">☾</button></div>
+ <div class="mobile-brand"><span class="brandmark">M</span> MOXIE BUY</div>
+ <div class="heading"><h2 id="formTitle">Welcome back.</h2><p id="formSubtitle">Enter your details to sign in to your account.</p></div>
+ <div class="tabs" role="tablist" aria-label="Account access"><button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">Sign in</button><button class="tab" id="signupTab" type="button" role="tab" aria-selected="false">Create account</button></div>
+ <form id="authForm" novalidate>
+  <label class="field hidden" id="nameField"><span><label for="fullName">Your name</label></span><input id="fullName" name="name" autocomplete="name" placeholder="Your full name"></label>
+  <label class="field"><span><label for="email">Email address</label></span><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+  <label class="field"><span><label for="password">Password</label></span><span class="input-wrap"><input class="password" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="8"><button class="peek" id="peek" type="button">SHOW</button></span></label>
+  <div class="rowline" id="loginOptions"><label class="remember"><input type="checkbox" id="remember"> Keep me signed in</label><a href="#" id="forgot">Forgot password?</a></div>
+  <button class="primary" type="submit" id="submitBtn">Sign in</button>
+ </form>
+ <div class="divider">OR CONTINUE WITH</div>
+ <button class="google" id="googleBtn" type="button"><span class="gmark">G</span> Continue with Google</button>
+ <p class="status" id="status" role="status" aria-live="polite"></p>
+ <div class="notice"><strong>Sign-in setup pending.</strong> This portal's interface is ready, but account authentication is not active yet. Google OAuth and a secure server-side session need to be configured before customer sign-in can work.</div>
+ <p class="legal">By continuing, you agree to the Moxie Buy terms and privacy policy. Never share your password with anyone.</p>
+</section>
+</main>
+<script>
+const root=document.documentElement,themeBtn=document.getElementById('themeToggle');
+const loginTab=document.getElementById('loginTab'),signupTab=document.getElementById('signupTab');
+const title=document.getElementById('formTitle'),subtitle=document.getElementById('formSubtitle');
+const nameField=document.getElementById('nameField'),loginOptions=document.getElementById('loginOptions');
+const password=document.getElementById('password'),peek=document.getElementById('peek');
+const submit=document.getElementById('submitBtn'),status=document.getElementById('status');
+let mode='login';
+function setTheme(t){root.dataset.theme=t;themeBtn.textContent=t==='dark'?'☀':'☾';document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#1b1114':'#FBEEDE';try{localStorage.setItem('moxie-theme',t)}catch(e){}}
+try{setTheme(localStorage.getItem('moxie-theme')||'light')}catch(e){setTheme('light')}
+themeBtn.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+function setMode(next){mode=next;const signup=next==='signup';loginTab.classList.toggle('active',!signup);signupTab.classList.toggle('active',signup);loginTab.setAttribute('aria-selected',String(!signup));signupTab.setAttribute('aria-selected',String(signup));nameField.classList.toggle('hidden',!signup);loginOptions.classList.toggle('hidden',signup);title.textContent=signup?'Create your account.':'Welcome back.';subtitle.textContent=signup?'Join Moxie Buy and keep your shopping in one place.':'Enter your details to sign in to your account.';submit.textContent=signup?'Create account':'Sign in';password.autocomplete=signup?'new-password':'current-password';status.textContent='';}
+loginTab.addEventListener('click',()=>setMode('login'));signupTab.addEventListener('click',()=>setMode('signup'));
+peek.addEventListener('click',()=>{const show=password.type==='password';password.type=show?'text':'password';peek.textContent=show?'HIDE':'SHOW'});
+document.getElementById('forgot').addEventListener('click',e=>{e.preventDefault();status.textContent='Password reset will be available after the secure authentication service is connected.'});
+document.getElementById('googleBtn').addEventListener('click',()=>{status.textContent='Google sign-in is not connected yet. The OAuth client and secure callback must be configured first.'});
+document.getElementById('authForm').addEventListener('submit',e=>{e.preventDefault();status.textContent='Authentication is not active yet. This page is the portal interface only; no account has been created or signed in.'});
+</script>
+</body>
+</html>
