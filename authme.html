@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{color-scheme:light;--cream:#FBEEDE;--crimson:#C8102E;--ink:#2B1418;--paper:#fffaf3;--muted:#806c68;--line:rgba(43,20,24,.13);--shadow:0 24px 80px rgba(72,22,31,.14)}
 :root[data-theme="dark"]{color-scheme:dark;--cream:#1b1114;--crimson:#f0445f;--ink:#fff3e3;--paper:#28191e;--muted:#c3aeb0;--line:rgba(255,243,227,.14);--shadow:0 24px 80px rgba(0,0,0,.35)}
@@ -41,29 +42,38 @@ button,input{font:inherit}button{cursor:pointer}.shell{width:min(100%,1040px);mi
   <button class="primary" type="submit" id="submitBtn">Sign in</button>
  </form>
  <div class="divider">OR CONTINUE WITH</div>
- <button class="google" id="googleBtn" type="button"><span class="gmark">G</span> Continue with Google</button>
+ <div class="google" id="googleBtn" aria-label="Continue with Google" style="height:auto;min-height:49px;padding:0;border:0"></div>
  <p class="status" id="status" role="status" aria-live="polite"></p>
- <div class="notice"><strong>Sign-in setup pending.</strong> This portal's interface is ready, but account authentication is not active yet. Google OAuth and a secure server-side session need to be configured before customer sign-in can work.</div>
+ <div class="notice">Your account is protected with secure sign-in. Google credentials are verified by the Moxie Buy server. Your Google password is never shared with this store.</div>
  <p class="legal">By continuing, you agree to the Moxie Buy terms and privacy policy. Never share your password with anyone.</p>
 </section>
 </main>
 <script>
+const API='https://moxie-buy-admin.tokyovoid-host.workers.dev';
+const CLIENT_ID='555650998768-pbns8jf6m98vbht2oeh8t7nqc312293m.apps.googleusercontent.com';
 const root=document.documentElement,themeBtn=document.getElementById('themeToggle');
 const loginTab=document.getElementById('loginTab'),signupTab=document.getElementById('signupTab');
 const title=document.getElementById('formTitle'),subtitle=document.getElementById('formSubtitle');
 const nameField=document.getElementById('nameField'),loginOptions=document.getElementById('loginOptions');
 const password=document.getElementById('password'),peek=document.getElementById('peek');
 const submit=document.getElementById('submitBtn'),status=document.getElementById('status');
-let mode='login';
+const googleBtn=document.getElementById('googleBtn');
+let mode='login',googleReady=false;
+function setStatus(message,error=true){status.textContent=message;status.style.color=error?'var(--crimson)':'#16804a'}
 function setTheme(t){root.dataset.theme=t;themeBtn.textContent=t==='dark'?'☀':'☾';document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#1b1114':'#FBEEDE';try{localStorage.setItem('moxie-theme',t)}catch(e){}}
 try{setTheme(localStorage.getItem('moxie-theme')||'light')}catch(e){setTheme('light')}
 themeBtn.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
-function setMode(next){mode=next;const signup=next==='signup';loginTab.classList.toggle('active',!signup);signupTab.classList.toggle('active',signup);loginTab.setAttribute('aria-selected',String(!signup));signupTab.setAttribute('aria-selected',String(signup));nameField.classList.toggle('hidden',!signup);loginOptions.classList.toggle('hidden',signup);title.textContent=signup?'Create your account.':'Welcome back.';subtitle.textContent=signup?'Join Moxie Buy and keep your shopping in one place.':'Enter your details to sign in to your account.';submit.textContent=signup?'Create account':'Sign in';password.autocomplete=signup?'new-password':'current-password';status.textContent='';}
+function setMode(next){mode=next;const signup=next==='signup';loginTab.classList.toggle('active',!signup);signupTab.classList.toggle('active',signup);loginTab.setAttribute('aria-selected',String(!signup));signupTab.setAttribute('aria-selected',String(signup));nameField.classList.toggle('hidden',!signup);loginOptions.classList.toggle('hidden',signup);title.textContent=signup?'Create your account.':'Welcome back.';subtitle.textContent=signup?'Join Moxie Buy and keep your shopping in one place.':'Enter your details to sign in to your account.';submit.textContent=signup?'Create account':'Sign in';password.autocomplete=signup?'new-password':'current-password';setStatus('')}
 loginTab.addEventListener('click',()=>setMode('login'));signupTab.addEventListener('click',()=>setMode('signup'));
 peek.addEventListener('click',()=>{const show=password.type==='password';password.type=show?'text':'password';peek.textContent=show?'HIDE':'SHOW'});
-document.getElementById('forgot').addEventListener('click',e=>{e.preventDefault();status.textContent='Password reset will be available after the secure authentication service is connected.'});
-document.getElementById('googleBtn').addEventListener('click',()=>{status.textContent='Google sign-in is not connected yet. The OAuth client and secure callback must be configured first.'});
-document.getElementById('authForm').addEventListener('submit',e=>{e.preventDefault();status.textContent='Authentication is not active yet. This page is the portal interface only; no account has been created or signed in.'});
+document.getElementById('forgot').addEventListener('click',e=>{e.preventDefault();setStatus('Password reset is not enabled yet. Please contact Moxie Buy support.')});
+async function request(path,data){const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let out={};try{out=await r.json()}catch(e){}if(!r.ok)throw new Error(out.error||'Something went wrong. Please try again.');return out}
+function finishLogin(result){if(!result||!result.token)throw new Error('The server did not return a sign-in session.');sessionStorage.setItem('moxie_session',result.token);sessionStorage.setItem('moxie_user',JSON.stringify(result.user||{}));setStatus('You are signed in. Opening Moxie Buy…',false);setTimeout(()=>location.href='shop.html',650)}
+document.getElementById('authForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;submit.disabled=true;submit.textContent='Please wait…';try{const data={email:document.getElementById('email').value.trim(),password:password.value};if(mode==='signup'){data.name=document.getElementById('fullName').value.trim();finishLogin(await request('/api/auth/register',data))}else{finishLogin(await request('/api/auth/login',data))}}catch(err){setStatus(err.message)}finally{submit.disabled=false;submit.textContent=mode==='signup'?'Create account':'Sign in'}});
+function onGoogleCredential(response){if(!response||!response.credential){setStatus('Google did not return a sign-in credential.');return}setStatus('Verifying your Google account…',false);request('/api/auth/google',{credential:response.credential}).then(finishLogin).catch(err=>setStatus(err.message))}
+function initGoogle(){if(googleReady)return;if(!window.google||!google.accounts||!google.accounts.id){setTimeout(initGoogle,300);return}googleReady=true;google.accounts.id.initialize({client_id:CLIENT_ID,callback:onGoogleCredential,auto_select:false});google.accounts.id.renderButton(googleBtn,{theme:root.dataset.theme==='dark'?'filled_black':'outline',size:'large',shape:'rectangular',text:'continue_with',width:Math.max(220,Math.min(360,document.querySelector('.panel').clientWidth-48))})}
+window.addEventListener('load',initGoogle);
+const saved=sessionStorage.getItem('moxie_session');if(saved){fetch(API+'/api/auth/me',{headers:{Authorization:'Bearer '+saved}}).then(r=>{if(r.ok)location.replace('shop.html');else{sessionStorage.removeItem('moxie_session');sessionStorage.removeItem('moxie_user')}}).catch(()=>{})}
 </script>
 </body>
 </html>
