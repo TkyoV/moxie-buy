@@ -116,6 +116,7 @@ h2 span{color:var(--crimson)}
    {n:'Fast Charger',p:'₹ 499',svg:'<svg viewBox="0 0 200 200"><rect x="62" y="36" width="76" height="98" rx="18" fill="#C8102E"/><rect x="78" y="14" width="10" height="26" rx="3" fill="#2B1418"/><rect x="112" y="14" width="10" height="26" rx="3" fill="#2B1418"/><path d="M104 62l-18 28h14l-4 24 22-32h-14z" fill="#fdf4dc"/><path d="M100 134v18c0 18 40 10 40 30" fill="none" stroke="#2B1418" stroke-width="8" stroke-linecap="round"/></svg>'},
    {n:'Smart Watch',p:'₹ 1,299',svg:'<svg viewBox="0 0 200 200"><rect x="74" y="8" width="52" height="40" rx="10" fill="#2B1418"/><rect x="74" y="152" width="52" height="40" rx="10" fill="#2B1418"/><rect x="48" y="40" width="104" height="120" rx="28" fill="#C8102E"/><rect x="58" y="50" width="84" height="100" rx="20" fill="#2B1418"/><text x="100" y="108" text-anchor="middle" font-family="Archivo Black,Impact,sans-serif" font-size="26" fill="#fdf4dc">7:15</text><circle cx="100" cy="128" r="5" fill="#C8102E"/></svg>'}];
   var $=function(i){return document.getElementById(i)},car=$('car'),idx=0,cnt=0,busy=false;
+  document.getElementById('cnt')&&(new MutationObserver(function(){if(document.getElementById('cnt').textContent==='0')cnt=0})).observe(document.getElementById('cnt'),{childList:true,characterData:true,subtree:true});
   P.forEach(function(x,i){var d=document.createElement('div');d.className='it';d.innerHTML=x.svg;d.onclick=function(){if(i!==idx)go(i)};car.appendChild(d);var o=document.createElement('i');$('dots').appendChild(o)});
   function go(i){idx=(i+P.length)%P.length;var it=car.children;
     for(var k=0;k<it.length;k++){var d=((k-idx+P.length+1)%P.length)-1;it[k].setAttribute('data-p',d)}
@@ -128,14 +129,14 @@ h2 span{color:var(--crimson)}
   go(0);
   var bk=$('basket');
   $('add').onclick=function(){
-    if(busy)return;busy=true;
+    if(busy)return;busy=true;var picked=idx;
     var src=car.children[idx].querySelector('svg'),r=src.getBoundingClientRect(),c=src.cloneNode(true);
     c.style.cssText='position:fixed;z-index:45;pointer-events:none;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;margin:0;filter:drop-shadow(0 10px 8px rgba(120,20,30,.25))';
     document.body.appendChild(c);bk.classList.add('up');
     setTimeout(function(){
       var b=bk.getBoundingClientRect(),dx=b.left+b.width/2-(r.left+r.width/2),dy=b.top+b.height*.35-(r.top+r.height/2);
       var a=c.animate([{transform:'none',opacity:1},{transform:'translate('+dx*.6+'px,'+(dy-60)+'px) scale(.5)',opacity:1,offset:.55},{transform:'translate('+dx+'px,'+dy+'px) scale(.12)',opacity:.2}],{duration:650,easing:'ease-in'});
-      var done=function(){c.remove();cnt++;$('cnt').textContent=cnt;var p=$('pill');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump');
+      var done=function(){c.remove();cnt++;$('cnt').textContent=cnt;window.mbAdd(P[picked].n,P[picked].p);var p=$('pill');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump');
         setTimeout(function(){bk.classList.remove('up');busy=false},450)};
       a.onfinish=done;a.oncancel=done;
     },380);
@@ -152,6 +153,28 @@ h2 span{color:var(--crimson)}
   links.forEach(function(a){a.addEventListener('click',function(e){
     if(a.getAttribute('data-soon')){e.preventDefault();toast.textContent=a.textContent.trim()+' page is coming soon';toast.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('on')},1600)}
   })});
+})();
+</script>
+<div id="co" style="display:none;position:fixed;inset:0;z-index:80;background:rgba(43,20,24,.55);overflow:auto;padding:24px 16px">
+<form id="cof" style="background:#fff;color:#2B1418;max-width:380px;margin:auto;padding:20px;border-radius:18px;display:grid;gap:10px;font:15px 'DM Sans',sans-serif;text-align:left">
+<b style="font-size:20px">Your bag</b><div id="coi" style="white-space:pre-line"></div>
+<input name="n" placeholder="Name" required maxlength="80" style="padding:12px;font:inherit">
+<input name="p" type="tel" placeholder="Phone number" required pattern="[0-9+ \-]{10,15}" style="padding:12px;font:inherit">
+<textarea name="a" placeholder="Delivery address" required maxlength="300" rows="3" style="padding:12px;font:inherit"></textarea>
+<button class="add" id="cos">Place order</button><button type="button" id="cox" style="border:0;background:none;padding:8px;font:inherit">Close</button></form></div>
+<script>
+(function(){
+var bag={},$=function(i){return document.getElementById(i)},f=$('cof');
+function toast(m){var t=$('gtoast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},3000)}
+window.mbAdd=function(n,p){bag[n]=bag[n]||{qty:0,price:+String(p).replace(/\D/g,'')};bag[n].qty++};
+$('pill').style.cursor='pointer';
+$('pill').addEventListener('click',function(){var k=Object.keys(bag);if(!k.length){toast('Your bag is empty');return}
+var t=0;$('coi').textContent=k.map(function(n){var x=bag[n];t+=x.qty*x.price;return n+' \u00d7 '+x.qty+' = \u20b9'+x.qty*x.price}).join('\n')+'\nTotal: \u20b9'+t;$('co').style.display='block'});
+$('cox').onclick=function(){$('co').style.display='none'};
+f.onsubmit=function(e){e.preventDefault();$('cos').disabled=true;
+fetch('https://moxie-buy-admin.tokyovoid-host.workers.dev/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.elements.n.value,phone:f.elements.p.value,address:f.elements.a.value,items:Object.keys(bag).map(function(n){return{name:n,qty:bag[n].qty}})})})
+.then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){bag={};f.reset();$('cnt').textContent='0';$('co').style.display='none';toast('Order #'+o.id+' placed!')})
+.catch(function(){toast('Order failed, please try again')}).then(function(){$('cos').disabled=false})};
 })();
 </script>
 </body>
