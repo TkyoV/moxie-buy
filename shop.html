@@ -117,7 +117,7 @@ h2 span{color:var(--crimson)}
    {n:'Smart Watch',p:'₹ 1,299',svg:'<svg viewBox="0 0 200 200"><rect x="74" y="8" width="52" height="40" rx="10" fill="#2B1418"/><rect x="74" y="152" width="52" height="40" rx="10" fill="#2B1418"/><rect x="48" y="40" width="104" height="120" rx="28" fill="#C8102E"/><rect x="58" y="50" width="84" height="100" rx="20" fill="#2B1418"/><text x="100" y="108" text-anchor="middle" font-family="Archivo Black,Impact,sans-serif" font-size="26" fill="#fdf4dc">7:15</text><circle cx="100" cy="128" r="5" fill="#C8102E"/></svg>'}];
   var $=function(i){return document.getElementById(i)},car=$('car'),idx=0,cnt=0,busy=false;
   document.getElementById('cnt')&&(new MutationObserver(function(){if(document.getElementById('cnt').textContent==='0')cnt=0})).observe(document.getElementById('cnt'),{childList:true,characterData:true,subtree:true});
-  fetch('https://moxie-buy-admin.tokyovoid-host.workers.dev/api/public').then(function(r){return r.json()}).then(function(d){
+  fetch('https://moxie-buy-control.tokyovoid-host.workers.dev/api/public').then(function(r){return r.json()}).then(function(d){
     d.products.forEach(function(x,i){if(P[i]){P[i].n=x.name;P[i].p='\u20b9 '+x.price}});go(idx);
     var m=d.accepting==='no'?'Orders are closed right now':d.announcement;
     if(m){var b=document.createElement('div');b.textContent=m;b.style.cssText='background:#C8102E;color:#fff;text-align:center;padding:10px;position:relative;z-index:5';document.body.prepend(b)}
@@ -177,7 +177,7 @@ $('pill').addEventListener('click',function(){var k=Object.keys(bag);if(!k.lengt
 var t=0;$('coi').textContent=k.map(function(n){var x=bag[n];t+=x.qty*x.price;return n+' \u00d7 '+x.qty+' = \u20b9'+x.qty*x.price}).join('\n')+'\nTotal: \u20b9'+t;$('co').style.display='block'});
 $('cox').onclick=function(){$('co').style.display='none'};
 f.onsubmit=function(e){e.preventDefault();$('cos').disabled=true;
-fetch('https://moxie-buy-admin.tokyovoid-host.workers.dev/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.elements.n.value,phone:f.elements.p.value,address:f.elements.a.value,items:Object.keys(bag).map(function(n){return{name:n,qty:bag[n].qty}})})})
+fetch('https://moxie-buy-control.tokyovoid-host.workers.dev/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.elements.n.value,phone:f.elements.p.value,address:f.elements.a.value,items:Object.keys(bag).map(function(n){return{name:n,qty:bag[n].qty}})})})
 .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){bag={};f.reset();$('cnt').textContent='0';$('co').style.display='none';toast('Order #'+o.id+' placed!')})
 .catch(function(){toast('Order failed, please try again')}).then(function(){$('cos').disabled=false})};
 })();
