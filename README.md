@@ -1,2 +1,2 @@
-# moxie-buy
-Moxie Buy - online shop website
+# Nyxox
+Nyxox - online shop website. Beyond ordinary.
