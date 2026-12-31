@@ -52,48 +52,29 @@ header.lt{color:#F4F8EF}
 .gtoast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%) translateY(8px);background:#1d2617;color:#fff;padding:8px 14px;border-radius:99px;font:600 13px "DM Sans",system-ui,sans-serif;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:60}
 .gtoast.on{opacity:1;transform:translateX(-50%)}
 #intro{position:relative;height:600vh}
-.glow{position:absolute;inset:0}
-.copy{position:absolute;top:50%;width:28%;z-index:6;opacity:0;pointer-events:none}
-.copy.l{left:4vw}.copy.r{right:4vw;text-align:right}
-.copy small{display:block;font-weight:600;font-size:clamp(14px,2vw,20px);opacity:.8;margin-bottom:6px}
-.copy h2{font-family:"Archivo Black",Impact,sans-serif;text-transform:uppercase;line-height:.95;margin:0;font-size:clamp(28px,4.2vw,72px)}
+.stage{background:#000}
+.copy{position:absolute;top:50%;width:22%;z-index:6;opacity:0;pointer-events:none}
+.copy.l{left:3vw}.copy.r{right:3vw;text-align:right}
+.copy small{display:block;font-weight:600;font-size:clamp(14px,1.6vw,20px);opacity:.8;margin-bottom:6px}
+.copy h2{font-family:"Archivo Black",Impact,sans-serif;text-transform:uppercase;line-height:.95;margin:0;font-size:clamp(28px,3.4vw,64px)}
 .copy h2 span{color:var(--crimson)}
-.scene{position:absolute;left:50%;top:58%;--w:min(80vw,46vh,420px);width:var(--w);height:var(--w);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);perspective:1200px;z-index:4}
-.box{position:absolute;inset:0;transform-style:preserve-3d}
-.lg{width:34%;filter:drop-shadow(0 0 12px rgba(166,235,0,.5))}
-.base,.lid{position:absolute;left:0;right:0;bottom:8%;height:56%;border-radius:10px;background:linear-gradient(145deg,#1b1d1a,#070807);border:1px solid rgba(166,235,0,.45);box-shadow:0 20px 50px rgba(0,0,0,.7)}
-.lid,.face{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.lid{transform-origin:50% 0}
-.lid b,.face b{font-family:"Archivo Black",sans-serif;letter-spacing:.3em;font-size:clamp(16px,4vw,24px);margin-top:6px}
-.lid i,.face i{font-style:normal;font-size:9px;letter-spacing:.35em;color:#A6EB00;margin-top:3px}
-.card3d{position:absolute;left:5%;width:90%;height:52%;bottom:10%;transform-style:preserve-3d}
-.face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(145deg,#161a12,#050705);border:2px solid #A6EB00}
-.face.back{transform:rotateY(180deg);flex-direction:row;gap:5%;padding:4%;background:#F4F8EF;color:#071000}
-.qr{width:44%;flex:none}.qr svg{width:100%;height:auto;display:block}
-.ct{display:flex;flex-direction:column;text-align:left;min-width:0}
-.ct span{font-size:11px;opacity:.65;margin-top:6px;font-weight:600}
-.ct a{color:#071000;font-weight:600;text-decoration:none;font-size:clamp(10px,3vw,14px);word-break:break-all}
+.scene{position:absolute;left:50%;top:52%;width:min(50vw,100vh);height:min(50vw,100vh);transform:translate(-50%,-50%);perspective:1200px}
+.fr{position:absolute;left:0;right:0;top:50%;opacity:0;will-change:transform,opacity}
+.fr>img:first-child{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.qr{position:absolute;left:38.8%;top:11%;width:25.4%}
+.hit{position:absolute;left:28%;width:44%;height:9%}
 .hint2{position:absolute;bottom:100px;left:0;right:0;text-align:center;font-weight:600}
-@media(max-width:700px){.copy{top:calc(env(safe-area-inset-top,0px) + 80px);width:90%;left:5%!important;right:auto!important;text-align:center!important}.scene{top:62%}}
+@media(max-width:700px){.copy{top:calc(env(safe-area-inset-top,0px) + 80px);width:90%;left:5%!important;right:auto!important;text-align:center!important}.scene{top:58%;width:100vw;height:100vw}}
 </style>
 </head>
 <body>
 <header id="hd"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27297%20150%20664%20665%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27ng%27%20x1%3D%270%27%20y1%3D%27150%27%20x2%3D%270%27%20y2%3D%27810%27%20gradientUnits%3D%27userSpaceOnUse%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23d6ff2e%27/%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%2372d000%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230d540c%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon%20points%3D%27327%2C157%20762%2C520%20762%2C643%20327%2C279%27%20fill%3D%27url%28%23ng%29%27%20stroke%3D%27%23b9f52a%27%20stroke-width%3D%274%27/%3E%3Cpolygon%20points%3D%27327%2C329%20433%2C419%20433%2C675%20327%2C776%27%20fill%3D%27url%28%23ng%29%27%20stroke%3D%27%23b9f52a%27%20stroke-width%3D%274%27/%3E%3Cpolygon%20points%3D%27501%2C477%20763%2C697%20931%2C789%20931%2C807%20761%2C807%20501%2C584%27%20fill%3D%27url%28%23ng%29%27%20stroke%3D%27%23b9f52a%27%20stroke-width%3D%274%27/%3E%3Cpolygon%20points%3D%27830%2C325%20931%2C237%20931%2C749%20830%2C657%27%20fill%3D%27url%28%23ng%29%27%20stroke%3D%27%23b9f52a%27%20stroke-width%3D%274%27/%3E%3Cpolygon%20points%3D%27830%2C657%20878%2C678%20931%2C730%20931%2C749%27%20fill%3D%27%23b4ff14%27/%3E%3C/svg%3E">NYXOX</header>
 <section id="intro"><div class="stage">
-<div class="glow" id="glow"></div>
 <div class="copy l" id="c1"><small>Beyond ordinary</small><h2>Something<br><span>is inside.</span></h2></div>
 <div class="copy r" id="c2"><small>Open it up</small><h2>Lift the<br><span>lid.</span></h2></div>
 <div class="copy l" id="c3"><small>Your Nyxox card</small><h2>Say hi,<br><span>anytime.</span></h2></div>
 <div class="copy r" id="c4"><small>Scan it</small><h2>Find us<br><span>on Insta.</span></h2></div>
-<div class="scene" id="scene"><div class="box" id="box">
-<div class="base"></div>
-<div class="card3d" id="card">
-<div class="face front"><svg viewBox="0 0 100 100" class="lg"><polygon points="12,6 76,56 76,66 12,18" fill="#A6EB00"/><polygon points="12,24 24,32 24,80 12,90" fill="#A6EB00"/><polygon points="34,50 76,80 76,92 34,62" fill="#72d000"/><polygon points="88,16 88,86 76,78 76,28" fill="#A6EB00"/></svg><b>NYXOX</b><i>BEYOND ORDINARY</i></div>
-<div class="face back"><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 330" class="segno"><g transform="scale(10)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#071000" d="M2 2.5h7m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m2 0h7m-29 1h1m5 0h1m2 0h2m1 0h2m1 0h4m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h2m6 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m1 0h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m4 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m3 0h1m1 0h2m1 0h1m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h2m1 0h1m1 0h3m-20 1h7m1 0h3m1 0h1m1 0h3m1 0h2m2 0h2m3 0h1m-28 1h4m6 0h1m1 0h1m1 0h2m1 0h9m1 0h1m-27 1h1m2 0h2m5 0h1m2 0h1m4 0h4m2 0h1m-24 1h1m1 0h1m2 0h1m2 0h1m1 0h1m4 0h6m1 0h1m1 0h1m-28 1h1m1 0h2m1 0h2m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m-29 1h6m2 0h2m1 0h1m2 0h3m1 0h5m1 0h2m1 0h2m-29 1h2m4 0h2m1 0h3m3 0h1m1 0h2m1 0h1m1 0h2m3 0h1m-28 1h1m1 0h3m3 0h1m1 0h1m2 0h3m2 0h1m2 0h2m1 0h2m-24 1h1m1 0h1m1 0h2m2 0h5m2 0h1m1 0h1m5 0h2m1 0h1m-29 1h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h1m2 0h2m-29 1h1m1 0h5m1 0h4m1 0h2m3 0h1m3 0h5m-27 1h1m1 0h1m1 0h1m2 0h1m1 0h2m5 0h1m5 0h2m1 0h1m1 0h2m-29 1h1m1 0h1m1 0h4m1 0h1m3 0h2m2 0h1m1 0h6m1 0h1m1 0h1m-21 1h3m3 0h1m1 0h3m1 0h1m3 0h2m1 0h2m-29 1h7m1 0h2m3 0h3m1 0h1m1 0h2m1 0h1m1 0h1m-25 1h1m5 0h1m1 0h3m2 0h1m5 0h2m3 0h2m-26 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m2 0h1m1 0h8m-28 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m2 0h4m1 0h1m1 0h2m-27 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h9m-28 1h1m5 0h1m1 0h3m1 0h1m1 0h2m3 0h4m1 0h2m1 0h1m-28 1h7m2 0h3m1 0h1m1 0h3m1 0h1m4 0h1m1 0h1"/></g></svg>
-</div><div class="ct"><span>Instagram</span><a href="https://instagram.com/nyxox.bo" target="_blank" rel="noopener">@nyxox.bo</a><span>Email</span><a href="mailto:nyxox.bo@gmail.com">nyxox.bo@gmail.com</a></div></div>
-</div>
-<div class="lid" id="lid"><svg viewBox="0 0 100 100" class="lg"><polygon points="12,6 76,56 76,66 12,18" fill="#A6EB00"/><polygon points="12,24 24,32 24,80 12,90" fill="#A6EB00"/><polygon points="34,50 76,80 76,92 34,62" fill="#72d000"/><polygon points="88,16 88,86 76,78 76,28" fill="#A6EB00"/></svg><b>NYXOX</b><i>BEYOND ORDINARY</i></div>
-</div></div>
+<div class="scene"><div class="fr" id="f1"><img src="f1.webp" alt="Closed Nyxox box"></div><div class="fr" id="f2"><img src="f2.webp" alt="Nyxox box opening"></div><div class="fr" id="f3"><img src="f3.webp" alt="Card inside the box"></div><div class="fr" id="f4"><img src="f4.webp" alt="Nyxox card"></div><div class="fr" id="f5"><img src="f5.webp" alt="Contact card back"><img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAV4AAAFeAQAAAADlUEq3AAABrUlEQVR42u2bTa7DMAiErfoAOVKuniPlAJaofwaw0027qYw0XkRtH6t8GhjAL8n3pyQGM5jBDGbwZ3BJOEf9erWH3Kl+SlnqA6fFvdIPh8H/CU4T8+sQ6RjTeXeg+M1I89XtS7BJzQkO+YFqgThJMAbBmkDzJEQSDEaw2G9VjSQYsA4WA1qFeArrYBiCTy86PehFAxD8OGpnHn8lwX0J6pdmYnoCbd1Er4O9M2QWjUEQSruzmhgPopPZPouiFTTXcmfRApndzvDVbVwHu/IUHmyoZdYTQPnqdu4Hs/qXPktTbgPeRS8ao5toGpyQXVoC4WlIcGeCSJvwoj5aw4SUWTTGVG186p5G/Qs0yH4wgBcty0LwEPMv2uCT4N518DAbuvSD08KXBLfPoiNjjsGMLXdNkiS4OUHT4NTWi/cV1GAEgujeBdMZXLXwVEqCAXYTxW7HTHtd9oOh9oPQoOVOyI91MMyOHgl0zEqXfp8EY9yT8bmoX5vBnIYEgxBMy2Xfc/anfHVRNOhtPTUYsQ76PNt3EyQYxIvKek8Gi3ru6MPdVeM/DTGYwQxm8JfBb/6xHE2UB9p+AAAAAElFTkSuQmCC" alt="Instagram QR code for nyxox.bo"><a class="hit" style="top:53%" href="https://instagram.com/nyxox.bo" target="_blank" rel="noopener" aria-label="Instagram nyxox.bo"></a><a class="hit" style="top:62%" href="mailto:nyxox.bo@gmail.com" aria-label="Email nyxox.bo@gmail.com"></a></div></div>
 <div class="hint2" id="hint2">Scroll &darr;</div>
 </div></section>
 <nav class="gbar" aria-label="Main">
@@ -105,21 +86,21 @@ header.lt{color:#F4F8EF}
 <script>
 (function(){
 function $(i){return document.getElementById(i)}
-var sec=$('intro'),scene=$('scene'),lid=$('lid'),card=$('card'),box=$('box'),glow=$('glow'),hint=$('hint2'),C=[$('c1'),$('c2'),$('c3'),$('c4')];
-var W=[[-1,0,.14,.2],[.22,.28,.38,.44],[.46,.52,.62,.68],[.76,.82,2,3]],p=0,ps=0;
+var sec=$('intro'),F=[1,2,3,4,5].map(function(i){return $('f'+i)}),C=[1,2,3,4].map(function(i){return $('c'+i)}),hint=$('hint2');
+var W=[[-1,0,.14,.2],[.22,.28,.38,.44],[.5,.56,.66,.7],[.82,.87,2,3]],p=0,ps=0;
 function cl(x){return Math.max(0,Math.min(1,x))}
-function e(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function e(t){return t*t*(3-2*t)}
 function read(){var t=sec.offsetHeight-innerHeight;p=t>0?cl(-sec.getBoundingClientRect().top/t):0}
 addEventListener('scroll',read,{passive:true});addEventListener('resize',read);read();ps=p;
+function set(i,o,tf){var s=F[i].style;s.opacity=o.toFixed(3);s.transform='translateY(-50%) '+tf;s.pointerEvents=o>.9?'auto':'none';s.visibility=o<.01?'hidden':'visible'}
 (function frame(){
 ps+=(p-ps)*.14;var q=ps,sm=innerWidth<700;
-var enter=e(cl(q/.1)),open=e(cl((q-.18)/.2)),rise=e(cl((q-.4)/.2)),flip=e(cl((q-.64)/.22));
-var tilt=50-open*8-rise*22;
-scene.style.opacity=(.35+.65*enter).toFixed(2);
-box.style.transform='translateY('+((1-enter)*20).toFixed(1)+'vh) rotateX('+tilt.toFixed(1)+'deg) rotateZ('+(-18*(1-enter)).toFixed(1)+'deg)';
-lid.style.transform='translateZ(3px) rotateX('+(open*118).toFixed(1)+'deg)';
-card.style.transform='translateZ('+(1+rise*70).toFixed(1)+'px) translateY('+(-rise*(sm?55:65)).toFixed(1)+'%) rotateX('+(-rise*tilt).toFixed(1)+'deg) rotateY('+(flip*180).toFixed(1)+'deg) scale('+(1+rise*.08).toFixed(3)+')';
-glow.style.background='radial-gradient(circle at 50% 55%,rgba(166,235,0,'+(.05+open*.18).toFixed(3)+'),transparent '+(40+rise*25)+'%)';
+var a=e(cl((q-.18)/.1)),b=e(cl((q-.34)/.1)),c=e(cl((q-.5)/.1)),d=cl((q-.72)/.12);
+set(0,1-a,'scale('+(.92+q*.5).toFixed(3)+')');
+set(1,a*(1-b),'scale('+(.96+.08*cl((q-.18)/.26)).toFixed(3)+')');
+set(2,b*(1-c),'scale('+(.94+.14*cl((q-.34)/.26)).toFixed(3)+')');
+set(3,c*(d<.5?1:0),'translateY('+((1-c)*18).toFixed(1)+'%) rotateY('+(e(cl(d*2))*90).toFixed(1)+'deg) scale('+(.8+.2*c).toFixed(3)+')');
+set(4,d>=.5?1:0,'rotateY('+((e(cl(d*2-1))-1)*90).toFixed(1)+'deg)');
 hint.style.opacity=q<.05?1:0;
 for(var k=0;k<4;k++){var w=W[k],o=q<w[0]||q>w[3]?0:q<w[1]?(q-w[0])/(w[1]-w[0]):q<=w[2]?1:(w[3]-q)/(w[3]-w[2]);C[k].style.opacity=o.toFixed(3);C[k].style.transform='translateY('+(sm?'0':'-50%')+') translateY('+((1-o)*24).toFixed(1)+'px)'}
 requestAnimationFrame(frame)})();
