@@ -51,8 +51,7 @@ header.lt{color:#F4F8EF}
 .gbar a:focus-visible{outline:3px solid var(--gb-ink);outline-offset:2px}
 .gtoast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%) translateY(8px);background:#1d2617;color:#fff;padding:8px 14px;border-radius:99px;font:600 13px "DM Sans",system-ui,sans-serif;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:60}
 .gtoast.on{opacity:1;transform:translateX(-50%)}
-#intro{position:relative;height:900vh}
-.stage{touch-action:pinch-zoom}
+#intro{position:relative;height:750vh}
 .stage{background:#000}
 .copy{position:absolute;top:50%;width:22%;z-index:6;opacity:0;pointer-events:none}
 .copy.l{left:3vw}.copy.r{right:3vw;text-align:right}
@@ -62,8 +61,7 @@ header.lt{color:#F4F8EF}
 .scene{position:absolute;left:50%;top:52%;width:min(50vw,100vh);height:min(50vw,100vh);transform:translate(-50%,-50%);perspective:1200px}
 .fr{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;visibility:hidden;will-change:transform,opacity}
 .pic{position:absolute}
-.pic>img:first-child{display:block;width:100%;height:auto}
-.unused{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 7%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 7%,#000 94%,transparent);mask-composite:intersect}
+.pic>img:first-child{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 7%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 7%,#000 94%,transparent);mask-composite:intersect}
 .aura{position:absolute;left:5%;right:5%;top:15%;bottom:5%;background:radial-gradient(closest-side,rgba(166,235,0,.16),transparent);will-change:transform,opacity}
 .card{position:absolute;left:0;top:0;width:1077px;height:545px;transform-origin:0 0;visibility:hidden;will-change:transform}
 .card>.cf,.cb{position:absolute;left:0;top:0;width:1077px;height:545px;border-radius:48px;box-shadow:0 0 45px 6px rgba(120,255,0,.45)}
@@ -82,7 +80,7 @@ header.lt{color:#F4F8EF}
 <div class="copy r" id="c2"><small>Open it up</small><h2>Lift the<br><span>lid.</span></h2></div>
 <div class="copy l" id="c3"><small>Your Nyxox card</small><h2>Say hi,<br><span>anytime.</span></h2></div>
 <div class="copy r" id="c4"><small>Scan it</small><h2>Find us<br><span>on Insta.</span></h2></div>
-<div class="scene" id="scene"><div class="aura" id="aura"></div><div class="fr" id="s1"><div class="pic" style="left:0;top:0;width:100%"><img src="s1.webp" alt="Closed Nyxox box"></div></div><div class="fr" id="s2"><div class="pic" style="left:0;top:0;width:100%"><img src="s2.webp" alt="Lid at 35 degrees"></div></div><div class="fr" id="s3"><div class="pic" style="left:0;top:0;width:100%"><img src="s3.webp" alt="Lid at 65 degrees"></div></div><div class="fr" id="s4"><div class="pic" style="left:0;top:0;width:100%"><img src="s4.webp" alt="Lid at 75 degrees"></div></div><div class="fr" id="s5"><div class="pic" style="left:0;top:0;width:100%"><img src="s5.webp" alt="Lid upright"></div></div><div class="fr" id="s6"><div class="pic" style="left:0;top:0;width:100%"><img src="s6.webp" alt="Open Nyxox box"></div></div><div class="fr" id="s7"><div class="pic" style="left:0;top:0;width:100%"><img src="se.webp" alt="Empty box"></div></div><div class="card" id="card"><img class="cf" id="cf" src="cf.webp" alt="Nyxox card"><div class="cb" id="cb"><img src="cb.webp" alt=""><img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAV4AAAFeAQAAAADlUEq3AAABrUlEQVR42u2bTa7DMAiErfoAOVKuniPlAJaofwaw0027qYw0XkRtH6t8GhjAL8n3pyQGM5jBDGbwZ3BJOEf9erWH3Kl+SlnqA6fFvdIPh8H/CU4T8+sQ6RjTeXeg+M1I89XtS7BJzQkO+YFqgThJMAbBmkDzJEQSDEaw2G9VjSQYsA4WA1qFeArrYBiCTy86PehFAxD8OGpnHn8lwX0J6pdmYnoCbd1Er4O9M2QWjUEQSruzmhgPopPZPouiFTTXcmfRApndzvDVbVwHu/IUHmyoZdYTQPnqdu4Hs/qXPktTbgPeRS8ao5toGpyQXVoC4WlIcGeCSJvwoj5aw4SUWTTGVG186p5G/Qs0yH4wgBcty0LwEPMv2uCT4N518DAbuvSD08KXBLfPoiNjjsGMLXdNkiS4OUHT4NTWi/cV1GAEgujeBdMZXLXwVEqCAXYTxW7HTHtd9oOh9oPQoOVOyI91MMyOHgl0zEqXfp8EY9yT8bmoX5vBnIYEgxBMy2Xfc/anfHVRNOhtPTUYsQ76PNt3EyQYxIvKek8Gi3ru6MPdVeM/DTGYwQxm8JfBb/6xHE2UB9p+AAAAAElFTkSuQmCC" alt="Instagram QR code for nyxox.bo"><a class="ig" href="https://instagram.com/nyxox.bo" target="_blank" rel="noopener">Instagram &middot; <b>@nyxox.bo</b></a><a class="gm" href="mailto:nyxox.bo@gmail.com">nyxox.bo@gmail.com</a></div></div></div>
+<div class="scene" id="scene"><div class="aura" id="aura"></div><div class="fr" id="b1"><div class="pic" style="left:-6%;top:12%;width:112%"><img src="b1.webp" alt="Closed Nyxox box"></div></div><div class="fr" id="b2"><div class="pic" style="left:-6%;top:12%;width:112%"><img src="b2.webp" alt="Lid lifting"></div></div><div class="fr" id="b3"><div class="pic" style="left:-6%;top:12%;width:112%"><img src="b3.webp" alt="Lid half open"></div></div><div class="fr" id="b5"><div class="pic" style="left:-6%;top:12%;width:112%"><img src="b5.webp" alt="Lid almost open"></div></div><div class="fr" id="b4"><div class="pic" style="left:-6%;top:12%;width:112%"><img src="b4.webp" alt="Open box with card"></div></div><div class="fr" id="be"><div class="pic" style="left:-6%;top:12%;width:112%"><img src="be.webp" alt="Open box"></div></div><div class="card" id="card"><img class="cf" id="cf" src="cf.webp" alt="Nyxox card"><div class="cb" id="cb"><img src="cb.webp" alt=""><img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAV4AAAFeAQAAAADlUEq3AAABrUlEQVR42u2bTa7DMAiErfoAOVKuniPlAJaofwaw0027qYw0XkRtH6t8GhjAL8n3pyQGM5jBDGbwZ3BJOEf9erWH3Kl+SlnqA6fFvdIPh8H/CU4T8+sQ6RjTeXeg+M1I89XtS7BJzQkO+YFqgThJMAbBmkDzJEQSDEaw2G9VjSQYsA4WA1qFeArrYBiCTy86PehFAxD8OGpnHn8lwX0J6pdmYnoCbd1Er4O9M2QWjUEQSruzmhgPopPZPouiFTTXcmfRApndzvDVbVwHu/IUHmyoZdYTQPnqdu4Hs/qXPktTbgPeRS8ao5toGpyQXVoC4WlIcGeCSJvwoj5aw4SUWTTGVG186p5G/Qs0yH4wgBcty0LwEPMv2uCT4N518DAbuvSD08KXBLfPoiNjjsGMLXdNkiS4OUHT4NTWi/cV1GAEgujeBdMZXLXwVEqCAXYTxW7HTHtd9oOh9oPQoOVOyI91MMyOHgl0zEqXfp8EY9yT8bmoX5vBnIYEgxBMy2Xfc/anfHVRNOhtPTUYsQ76PNt3EyQYxIvKek8Gi3ru6MPdVeM/DTGYwQxm8JfBb/6xHE2UB9p+AAAAAElFTkSuQmCC" alt="Instagram QR code for nyxox.bo"><a class="ig" href="https://instagram.com/nyxox.bo" target="_blank" rel="noopener">Instagram &middot; <b>@nyxox.bo</b></a><a class="gm" href="mailto:nyxox.bo@gmail.com">nyxox.bo@gmail.com</a></div></div></div>
 <div class="hint2" id="hint2">Scroll &darr;</div>
 </div></section>
 <nav class="gbar" aria-label="Main">
@@ -95,10 +93,10 @@ header.lt{color:#F4F8EF}
 (function(){
 function $(i){return document.getElementById(i)}
 var sec=$('intro'),scene=$('scene'),card=$('card'),cf=$('cf'),cb=$('cb'),hint=$('hint2'),aura=$('aura');
-var F=['s1','s2','s3','s4','s5','s6','s7'].map($),C=[1,2,3,4].map(function(i){return $('c'+i)});
-var W=[[-2,-1,.3,.7],[.6,1,4.4,4.8],[5.4,6,7,7.4],[7.6,8,9,10]];
+var F=['b1','b2','b3','b5','b4','be'].map($),C=[1,2,3,4].map(function(i){return $('c'+i)});
+var W=[[-1,0,.09,.13],[.16,.21,.42,.47],[.56,.61,.73,.78],[.89,.93,2,3]];
 /* card corners (top-left, top-right, bottom-right, bottom-left) traced from the box photos */
-var SLOT=[152,280,346,307,292,374,95,337],UP=[135,196,365,228,325,321,105,289],FLOAT=[118,134,398,154,378,301,98,281];
+var SLOT=[562,462,1118,557,948,716,355,588],UP=[492,320,1103,405,1012,682,425,573],FLOAT=[497,265,1080,352,962,603,355,478];
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches,p=0,ps=0,last=0;
 function cl(x){return Math.max(0,Math.min(1,x))}
 function seg(q,a,b){var t=cl((q-a)/(b-a));return t*t*t*(t*(t*6-15)+10)}
@@ -116,27 +114,26 @@ return 'matrix3d('+[a/w,e/w,0,g/w,b/h,f/h,0,k/h,0,0,1,0,x0,y0,0,1].join(',')+')'
 function path(t){return SLOT.map(function(a,i){return (1-t)*(1-t)*a+2*(1-t)*t*(2*UP[i]-(a+FLOAT[i])/2)+t*t*FLOAT[i]})}
 function frame(now){
 var dt=Math.min(64,now-last||16);last=now;
-ps+=(p-ps)*(still?1:1-Math.exp(-dt/260));
-var u=ps*8,sm=innerWidth<700,S=scene.offsetWidth;
-var swap=seg(u,5,5.25),rise=seg(u,5.05,6),fly=seg(u,6,7),turn=seg(u,7,8),gone=1-seg(u,6.1,6.8);
-var box='translateY('+(fly*14).toFixed(2)+'%) scale('+(1-fly*.06).toFixed(4)+')';
-/* one photo per scroll step; the next fades in over the previous one */
-var o=[1];for(var i=1;i<6;i++)o[i]=seg(u,i-.8,i-.2);
-for(var i=0;i<5;i++)set(i,o[i+1]<1?o[i]:0,box);
-set(5,swap<1?o[5]:0,box);set(6,swap*gone,box);
+ps+=(p-ps)*(still?1:1-Math.exp(-dt/140));
+var q=ps,sm=innerWidth<700,S=scene.offsetWidth;
+var o1=seg(q,.11,.15),o2=seg(q,.19,.23),o3=seg(q,.27,.31),o4=seg(q,.36,.40),swap=seg(q,.45,.48);
+var rise=seg(q,.48,.64),fly=seg(q,.63,.76),turn=seg(q,.80,.91);
+var zoom=mix(.93,1,seg(q,0,.12)),box='translateY('+(fly*14).toFixed(2)+'%) scale('+(zoom*(1-fly*.06)).toFixed(4)+')',gone=1-seg(q,.65,.74);
+set(0,o1<1?1:0,box);set(1,o1>0&&o2<1?o1:0,box);set(2,o2>0&&o3<1?o2:0,box);set(3,o3>0&&o4<1?o3:0,box);
+set(4,o4>0&&swap<1?o4:0,box);set(5,swap*gone,box);
 card.style.visibility=swap>0?'visible':'hidden';card.style.opacity=swap.toFixed(3);
-var k=S/511,from=path(rise),end=.94*S,eh=end*545/1077,ex=(S-end)/2,ey=.52*S-eh/2;
+var k=1.12*S/1536,from=path(rise),end=.94*S,eh=end*545/1077,ex=(S-end)/2,ey=.52*S-eh/2;
 var to=[ex,ey,ex+end,ey,ex+end,ey+eh,ex,ey+eh];
-var d=from.map(function(v,i){var scr=v*k;return mix(scr,to[i],fly)});
+var d=from.map(function(v,i){var scr=(i%2?.12*S:-.06*S)+v*k;return mix(scr,to[i],fly)});
 var spin=turn*180,back=spin>=90;
 if(turn>0){var s=end/1077*(1-.08*Math.sin(Math.PI*turn));
 card.style.transform='translate('+(S/2)+'px,'+(.52*S)+'px) perspective(1400px) rotateY('+(back?spin-180:spin).toFixed(2)+'deg) scale('+s+') translate(-538.5px,-272.5px)'}
 else card.style.transform=quad(d);
 cf.style.display=back?'none':'block';cb.style.display=back?'block':'none';
 card.style.pointerEvents=turn>.95?'auto':'none';
-var open=cl(u/5);aura.style.opacity=(.35+open*.65).toFixed(2);aura.style.transform='scale('+(.8+open*.2+fly*.1).toFixed(3)+')';
-hint.style.opacity=u<.3?1:0;
-for(var j=0;j<4;j++){var w=W[j],o=seg(u,w[0],w[1])*(1-seg(u,w[2],w[3]));var st=C[j].style;st.opacity=o.toFixed(3);st.transform='translateY('+(sm?'0':'-50%')+') translateY('+((1-o)*(u<w[2]?18:-18)).toFixed(1)+'px)';st.filter=o>.99?'none':'blur('+((1-o)*6).toFixed(1)+'px)'}
+aura.style.opacity=(.35+seg(q,.11,.40)*.65).toFixed(2);aura.style.transform='scale('+(.8+seg(q,.11,.40)*.2+fly*.1).toFixed(3)+')';
+hint.style.opacity=q<.04?1:0;
+for(var j=0;j<4;j++){var w=W[j],o=seg(q,w[0],w[1])*(1-seg(q,w[2],w[3]));var st=C[j].style;st.opacity=o.toFixed(3);st.transform='translateY('+(sm?'0':'-50%')+') translateY('+((1-o)*(q<w[2]?18:-18)).toFixed(1)+'px)';st.filter=o>.99?'none':'blur('+((1-o)*6).toFixed(1)+'px)'}
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 })();
@@ -150,24 +147,6 @@ requestAnimationFrame(frame);
   links.forEach(function(a){a.addEventListener('click',function(e){
     if(a.getAttribute('data-soon')){e.preventDefault();toast.textContent=a.textContent.trim()+' page is coming soon';toast.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('on')},1600)}
   })});
-})();
-</script>
-<script>
-/* one swipe, wheel turn or key press moves exactly one step */
-(function(){
-var sec=document.getElementById('intro'),N=8,busy=false,quiet=0,y0=null;
-function size(){return (sec.offsetHeight-innerHeight)/N}
-function go(dir){
-if(busy)return;var h=size(),from=scrollY,at=from/h;
-var i=dir>0?Math.floor(at+.05)+1:Math.ceil(at-.05)-1;i=Math.max(0,Math.min(N,i));
-var to=i*h;if(Math.abs(to-from)<1)return;busy=true;var t0=null;
-requestAnimationFrame(function tick(now){if(t0===null)t0=now;var t=Math.min(1,(now-t0)/900),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-scrollTo(0,from+(to-from)*e);if(t<1)requestAnimationFrame(tick);else busy=false})}
-addEventListener('wheel',function(e){if(e.ctrlKey)return;e.preventDefault();var now=Date.now(),fresh=now-quiet>180;quiet=now;if(fresh&&e.deltaY)go(e.deltaY>0?1:-1)},{passive:false});
-addEventListener('touchstart',function(e){y0=e.touches.length===1?e.touches[0].clientY:null},{passive:true});
-addEventListener('touchend',function(e){if(y0===null)return;var d=y0-e.changedTouches[0].clientY;y0=null;if(Math.abs(d)>30)go(d>0?1:-1)},{passive:true});
-addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('a,button'))return;
-var d={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(e.shiftKey&&e.key===' '?-1:d)}});
 })();
 </script>
 </body>
